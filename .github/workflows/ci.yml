@@ -91,3 +91,51 @@ jobs:
           persist-credentials: false
       - run: sh -n scripts/install.sh
       - run: sh scripts/test-install-sh.sh
+  # macOS .pkg installer lifecycle on a disposable runner: builds release
+  # binaries, packages crabfarm-<version>-macos-arm64.pkg (/usr/local/bin),
+  # verifies SHA256SUMS.txt, pkgutil --expand-full, payload signatures,
+  # architecture, --version execution, and clean removal in a sandbox.
+  macos-installer:
+    name: macOS pkg installer lifecycle
+    runs-on: macos-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    env:
+      RUSTC_WRAPPER: sccache
+      SCCACHE_GHA_ENABLED: "true"
+      CARGO_INCREMENTAL: "0"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup show active-toolchain
+      - uses: mozilla-actions/sccache-action@fc920bf0ec8de6ee65d409111f7ec508035751ba # v0.0.11
+      - name: Release build
+        run: cargo build --release --locked
+      - name: Package macOS .pkg
+        run: |
+          set -euo pipefail
+          v=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -n1)
+          python3 scripts/package-macos.py \
+            --bin-dir target/release \
+            --version "$v" \
+            --arch arm64 \
+            --output artifacts/macos
+          echo "PKG_VERSION=$v" >> "$GITHUB_ENV"
+      - name: Verify macOS .pkg lifecycle
+        run: |
+          set -euo pipefail
+          python3 scripts/test-macos-installer.py \
+            --dist artifacts/macos \
+            --version "$PKG_VERSION" \
+            --arch arm64
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: crabfarm-macos-pkg-arm64
+          path: |
+            artifacts/macos/*.pkg
+            artifacts/macos/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 7

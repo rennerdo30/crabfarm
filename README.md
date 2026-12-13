@@ -15,7 +15,7 @@ Website: https://crabfarm.renner.dev
 New here? The [getting-started guide](docs/GETTING-STARTED.md) walks through installing, creating a farm, joining a second machine and using it in a Rust project.
 
 - **Windows:** run `crabfarm-<version>-setup.exe` from the [Releases page](https://github.com/rennerdo30/crabfarm/releases). It installs per user (no admin rights) and offers to add crabfarm to `PATH` and to start the node when you sign in. The `.zip` is the same without an installer.
-- **macOS and Linux:** `curl -fsSL https://github.com/rennerdo30/crabfarm/releases/latest/download/install.sh | sh` (no sudo; checks `SHA256SUMS.txt`; installs into `~/.local/bin`).
+- **macOS and Linux:** `curl -fsSL https://github.com/rennerdo30/crabfarm/releases/latest/download/install.sh | sh` (no sudo; checks `SHA256SUMS.txt`; installs into `~/.local/bin`). On macOS you can also run `crabfarm-<version>-macos-arm64.pkg` or `crabfarm-<version>-macos-x64.pkg` from the Releases page to install `crabfarm`, `crabfarmd`, and `cargo-crabfarm` into `/usr/local/bin`.
 
 - **GitHub Releases:** download the archive for your platform from the [Releases page](https://github.com/rennerdo30/crabfarm/releases) (Windows, Linux and macOS, x86_64 and aarch64), check it against `SHA256SUMS.txt`, unpack it and put `crabfarm`, `crabfarmd` and `cargo-crabfarm` on your `PATH`. The binaries are not code-signed, so Windows SmartScreen or macOS Gatekeeper may warn on the first run. Each archive also has build provenance: `gh attestation verify <archive> --repo rennerdo30/crabfarm`.
 - **From crates.io**, once 1.0.0 is published there: `cargo install crabfarm --locked`.

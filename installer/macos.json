@@ -1,0 +1,30 @@
+{
+  "name": "crabfarm",
+  "display_name": "crabfarm",
+  "archive_prefix": "crabfarm",
+  "bundle_id": "dev.renner.crabfarm",
+  "cargo_package": "crabfarm",
+  "install_location": "/usr/local/bin",
+  "checksum_file": "SHA256SUMS.txt",
+  "binaries": [
+    {
+      "name": "crabfarm",
+      "version_args": ["--version"],
+      "version_output_template": "crabfarm {version}"
+    },
+    {
+      "name": "crabfarmd"
+    },
+    {
+      "name": "cargo-crabfarm"
+    }
+  ],
+  "licenses": {
+    "files": ["LICENSE"]
+  },
+  "pkg": {
+    "identifier": "dev.renner.crabfarm.pkg",
+    "allow_current_user_home": false,
+    "allow_local_system": true
+  }
+}

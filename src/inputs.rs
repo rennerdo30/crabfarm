@@ -162,7 +162,7 @@ fn walk(root: &Path, is_package: bool, max_file: u64, acc: &mut Acc) -> Result<(
             }
             (meta, entry.path().to_path_buf())
         } else if ft.is_file() {
-            (entry.metadata()?, entry.path().to_path_buf())
+            (std::fs::metadata(entry.path())?, entry.path().to_path_buf())
         } else {
             continue;
         };

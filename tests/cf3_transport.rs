@@ -382,6 +382,7 @@ impl ServerCertVerifier for AcceptAny {
     ) -> Result<HandshakeSignatureValid, TlsError> {
         Err(TlsError::General("tls12".into()))
     }
+    #[allow(deprecated)] // crabfarm intentionally uses the `ring` crypto provider
     fn verify_tls13_signature(
         &self,
         m: &[u8],
@@ -395,6 +396,7 @@ impl ServerCertVerifier for AcceptAny {
             &ring::default_provider().signature_verification_algorithms,
         )
     }
+    #[allow(deprecated)] // crabfarm intentionally uses the `ring` crypto provider
     fn supported_verify_schemes(&self) -> Vec<SignatureScheme> {
         ring::default_provider()
             .signature_verification_algorithms
@@ -403,6 +405,7 @@ impl ServerCertVerifier for AcceptAny {
 }
 
 /// Test-only client that trusts any server but presents `id`'s certificate.
+#[allow(deprecated)] // crabfarm intentionally uses the `ring` crypto provider
 fn accept_any_server_config(id: &Identity) -> Arc<ClientConfig> {
     let chain = vec![CertificateDer::from(id.node_cert_der.clone())];
     let key = tokio_rustls::rustls::pki_types::PrivateKeyDer::Pkcs8(id.node_key_der.clone().into());

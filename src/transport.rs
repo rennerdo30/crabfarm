@@ -122,6 +122,7 @@ impl<S: AsyncRead + Unpin + Send> FramedConn<S> {
     }
 }
 
+#[allow(deprecated)] // crabfarm intentionally uses the `ring` crypto provider
 fn provider() -> Arc<CryptoProvider> {
     Arc::new(ring_provider::default_provider())
 }

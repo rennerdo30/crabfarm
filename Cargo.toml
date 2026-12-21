@@ -47,7 +47,7 @@ clap = { version = "4.6.8", features = ["derive"] }
 data-encoding = "2.11.1"
 directories = "6.0.0"
 jobserver = "0.1.35"
-mdns-sd = "0.22.0"
+mdns-sd = "0.23.0"
 postcard = { version = "1.1.3", default-features = false, features = ["use-std"] }
 rand = "0.10.4"
 rcgen = { version = "0.14.10", features = ["x509-parser"] }
